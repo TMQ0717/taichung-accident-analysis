@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的網站 — 測試頁</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      background: #0f0f0f;
+      color: #f0f0f0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+    }
+
+    .badge {
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #4ade80;
+      background: rgba(74, 222, 128, 0.1);
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      padding: 6px 16px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      background: #4ade80;
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    h1 {
+      font-size: clamp(2rem, 6vw, 4rem);
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    h1 span {
+      font-weight: 700;
+      background: linear-gradient(135deg, #4ade80, #22d3ee);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    p.subtitle {
+      font-size: 1rem;
+      color: #888;
+      text-align: center;
+      max-width: 400px;
+      line-height: 1.7;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      width: min(100%, 560px);
+      padding: 0 1rem;
+    }
+
+    .info-card {
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+    }
+
+    .info-card .label {
+      font-size: 11px;
+      color: #555;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .info-card .value {
+      font-size: 13px;
+      color: #ccc;
+      word-break: break-all;
+    }
+
+    .footer {
+      font-size: 12px;
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="badge">
+    <div class="dot"></div>
+    GitHub Pages 運作正常
+  </div>
+
+  <h1>你的網站<br><span>上線了！</span></h1>
+
+  <p class="subtitle">
+    這是一個測試頁面，確認 GitHub Pages 部署成功。<br>
+    接下來可以替換成你的正式內容。
+  </p>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="label">目前網址</div>
+      <div class="value" id="current-url">—</div>
+    </div>
+    <div class="info-card">
+      <div class="label">載入時間</div>
+      <div class="value" id="load-time">—</div>
+    </div>
+    <div class="info-card">
+      <div class="label">瀏覽器</div>
+      <div class="value" id="browser">—</div>
+    </div>
+    <div class="info-card">
+      <div class="label">部署時間戳</div>
+      <div class="value" id="timestamp">—</div>
+    </div>
+  </div>
+
+  <div class="footer">把這個 index.html 放進你的 GitHub repo 根目錄即可</div>
+
+  <script>
+    document.getElementById('current-url').textContent = location.href;
+    document.getElementById('timestamp').textContent = new Date().toLocaleString('zh-TW');
+
+    const ua = navigator.userAgent;
+    const browser = ua.includes('Chrome') ? 'Chrome'
+      : ua.includes('Firefox') ? 'Firefox'
+      : ua.includes('Safari') ? 'Safari'
+      : 'Unknown';
+    document.getElementById('browser').textContent = browser;
+
+    window.addEventListener('load', () => {
+      const t = performance.timing;
+      const ms = t.loadEventEnd - t.navigationStart;
+      document.getElementById('load-time').textContent = ms > 0 ? ms + ' ms' : '< 10 ms';
+    });
+  </script>
+
+</body>
+</html>
